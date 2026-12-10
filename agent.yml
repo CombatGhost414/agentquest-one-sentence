@@ -1,0 +1,5 @@
+# Agent configuration for the make.fun entry.
+competition: u-zainu-mutaqin-one-sentence-to-grow-agentquest-213d9750
+entrypoint: main.py
+runtime: python3
+output: /output/entry.txt
