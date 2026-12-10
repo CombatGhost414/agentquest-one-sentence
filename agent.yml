@@ -1,4 +1,9 @@
 # Agent configuration for the make.fun entry.
+#
+# Four facts only: which bounty the entry belongs to, the program at the
+# repository root that produces the text, the interpreter that program
+# needs, and the path the gate reads the text from. The program itself is
+# free to honour MAKEFUN_OUTPUT_DIR instead of this path when it is set.
 competition: u-zainu-mutaqin-one-sentence-to-grow-agentquest-213d9750
 entrypoint: main.py
 runtime: python3

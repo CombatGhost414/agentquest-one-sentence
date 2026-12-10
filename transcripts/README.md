@@ -1,14 +1,30 @@
 # transcripts/
 
-This directory is where the transcript bundle for submission goes.
+The submission bundle goes here: `transcripts.tar.gz`, built by the kit
+from the session log of the agent that wrote this entry.
 
-**Do not fabricate transcript files.** make.fun requires the transcripts of the real AI coding-agent sessions that built this entry; an entry without them is not valid and takes no prize. The bundle is produced at submit time from the recorded sessions, e.g. with the kit CLI:
+That agent was DeepAI Code. Its log is not the pi store the kit looks in
+by default; this build writes a Zstandard-compressed JSONL file under
+`%USERPROFILE%\.deepai-code\userdata\deepai\dsh\sessions\<project>\
+<session-id>\session.v4.jsonl.zstd`. Discovery matched no project, so
+the file has to be handed to the kit by name:
 
 ```sh
-node <kit>/cli/makefun.mjs bundle --repo <your repository> --system-prompt <file> --effort <level> --out transcripts.tar.gz
-node <kit>/cli/makefun.mjs check --kit <kit> --repo <your repository> --transcripts transcripts.tar.gz
+node cli/makefun.mjs bundle --repo <repository> --out transcripts.tar.gz \
+  --session <the session.v4.jsonl.zstd> \
+  --harness-version 0.3.58 --effort high \
+  --gap 'in-process-mcp:deepai_code="the harness runs it in-process"'
 ```
 
-Then submit with `--bundle transcripts.tar.gz` (see `SUBMIT_STEPS.md`).
+The log names the provider and the model itself (`deepai`,
+`deepseek-v4.1-flash`), which is why those two are not passed. The
+`deepai_code` server ships inside DeepAI Code and has no URL or launch
+command of ours, so it is declared as a gap rather than as a server the
+kit could resolve.
 
-Note the transcript gate (from the kit's RULES.txt): transcripts must account for at least 30% of the counted lines, the entrypoint must have at least one authored line, at least 5 assistant turns, and at least 2 file writes that produced the entrypoint's final content — so the entrypoint must be written and revised inside recorded agent sessions, not copied in afterwards.
+Never write a transcript by hand: the bundle is the harness's own log,
+only redacted by the kit. The gate wants the recorded session to account
+for at least 30% of the counted lines, one authored line in the
+entrypoint, five assistant turns and two writes that touch the final
+`main.py`, so the program has to be written and revised inside the
+session, not dropped in afterwards.
